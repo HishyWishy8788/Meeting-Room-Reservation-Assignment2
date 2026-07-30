@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MeetingRoomReservationApp.Views.AddRequestPage"
+             Title="Add Reservation Request"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppPageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16"
+                             Spacing="4">
+
+            <Label x:Name="PageTitleLabel"
+                   Text="Add Reservation Request"
+                   Style="{StaticResource PageTitleLabel}" />
+
+            <Border x:Name="SelectedRoomPhotoFrame"
+                    Style="{StaticResource PhotoFrame}">
+                <Image x:Name="SelectedRoomPhotoImage"
+                       Aspect="AspectFill" />
+            </Border>
+
+            <!-- the three room details are filled in from the picked room later -->
+            <Border Style="{StaticResource ItemCard}"
+                    Margin="0,12,0,6">
+                <Grid ColumnSpacing="10"
+                      RowSpacing="4"
+                      ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto">
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Room Number:"
+                           Style="{StaticResource FieldLabel}"
+                           Margin="0" />
+                    <Label x:Name="RoomNumberLabel"
+                           Grid.Row="0" Grid.Column="1"
+                           Text="-"
+                           Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="1" Grid.Column="0"
+                           Text="Layout:"
+                           Style="{StaticResource FieldLabel}"
+                           Margin="0" />
+                    <Label x:Name="RoomLayoutLabel"
+                           Grid.Row="1" Grid.Column="1"
+                           Text="-"
+                           Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="2" Grid.Column="0"
+                           Text="Capacity:"
+                           Style="{StaticResource FieldLabel}"
+                           Margin="0" />
+                    <Label x:Name="RoomCapacityLabel"
+                           Grid.Row="2" Grid.Column="1"
+                           Text="-"
+                           Style="{StaticResource ValueLabel}" />
+                </Grid>
+            </Border>
+
+            <Label Text="Requested By"
+                   Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="RequestedByEntry"
+                   Placeholder="Enter your name"
+                   Style="{StaticResource FieldEntry}" />
+
+            <Label Text="Description"
+                   Style="{StaticResource FieldLabel}" />
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="What is the meeting about?"
+                    Style="{StaticResource FieldEditor}" />
+
+            <Label Text="Meeting Date"
+                   Style="{StaticResource FieldLabel}" />
+            <DatePicker x:Name="MeetingDatePicker"
+                        Format="D"
+                        Style="{StaticResource FieldDatePicker}" />
+
+            <Label Text="Start Time"
+                   Style="{StaticResource FieldLabel}" />
+            <TimePicker x:Name="StartTimePicker"
+                        Format="t"
+                        Style="{StaticResource FieldTimePicker}" />
+
+            <Label Text="End Time"
+                   Style="{StaticResource FieldLabel}" />
+            <TimePicker x:Name="EndTimePicker"
+                        Format="t"
+                        Style="{StaticResource FieldTimePicker}" />
+
+            <Label Text="Number Of Participants"
+                   Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="ParticipantCountEntry"
+                   Placeholder="Enter a number"
+                   Keyboard="Numeric"
+                   Style="{StaticResource FieldEntry}" />
+
+            <Button x:Name="AddRequestButton"
+                    Text="Add Request"
+                    Margin="0,18,0,0"
+                    Style="{StaticResource PrimaryButton}" />
+
+            <Button x:Name="BackToRoomsButton"
+                    Text="Back to Rooms"
+                    Margin="0,10,0,0"
+                    Style="{StaticResource SecondaryButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

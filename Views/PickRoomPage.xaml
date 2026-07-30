@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MeetingRoomReservationApp.Models"
+             x:Class="MeetingRoomReservationApp.Views.PickRoomPage"
+             Title="Pick Meeting Room"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppPageBackground}">
+
+    <!-- the collectionview does its own scrolling so it gets the star sized row -->
+    <Grid Padding="16"
+          RowSpacing="8"
+          RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <Label x:Name="PageTitleLabel"
+               Grid.Row="0"
+               Text="Pick Meeting Room"
+               Style="{StaticResource PageTitleLabel}" />
+
+        <Label x:Name="SelectedRoomPhotoCaptionLabel"
+               Grid.Row="1"
+               Text="Selected Room Photo"
+               Style="{StaticResource FieldLabel}" />
+
+        <Border x:Name="SelectedRoomPhotoFrame"
+                Grid.Row="2"
+                Style="{StaticResource PhotoFrame}">
+            <Image x:Name="SelectedRoomPhotoImage"
+                   Aspect="AspectFill" />
+        </Border>
+
+        <CollectionView x:Name="RoomsCollectionView"
+                        Grid.Row="3"
+                        Margin="0,12,0,8"
+                        SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MeetingRoom">
+                    <Border Style="{StaticResource ItemCard}">
+                        <Grid ColumnSpacing="12"
+                              RowSpacing="2"
+                              ColumnDefinitions="44,*,Auto"
+                              RowDefinitions="Auto,Auto">
+
+                            <Image Grid.Row="0"
+                                   Grid.RowSpan="2"
+                                   Grid.Column="0"
+                                   Source="{Binding RoomTypeIcon}"
+                                   Aspect="AspectFit"
+                                   HeightRequest="40"
+                                   WidthRequest="40"
+                                   VerticalOptions="Center" />
+
+                            <Label Grid.Row="0"
+                                   Grid.Column="1"
+                                   Text="{Binding RoomNumber}"
+                                   Style="{StaticResource ValueLabel}"
+                                   FontAttributes="Bold" />
+
+                            <Label Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="{Binding RoomLayoutType}"
+                                   Style="{StaticResource MutedLabel}" />
+
+                            <Label Grid.Row="0"
+                                   Grid.RowSpan="2"
+                                   Grid.Column="2"
+                                   Text="{Binding SeatingCapacity, StringFormat='Seats: {0}'}"
+                                   Style="{StaticResource ValueLabel}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="4"
+              ColumnSpacing="12"
+              ColumnDefinitions="*,*">
+
+            <Button x:Name="AddRequestButton"
+                    Grid.Column="0"
+                    Text="Add Request"
+                    Style="{StaticResource PrimaryButton}" />
+
+            <Button x:Name="ViewRequestsButton"
+                    Grid.Column="1"
+                    Text="View Requests"
+                    Style="{StaticResource SecondaryButton}" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

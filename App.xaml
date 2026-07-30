@@ -1,4 +1,4 @@
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version = "1.0" encoding = "UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:MeetingRoomReservationApp"
@@ -9,6 +9,120 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- colours used by the meeting room pages -->
+            <Color x:Key="AppDarkBlue">#1B3A6B</Color>
+            <Color x:Key="AppDarkBlueLight">#33578F</Color>
+            <Color x:Key="AppPageBackground">#F4F6F9</Color>
+            <Color x:Key="AppCardBackground">#FFFFFF</Color>
+            <Color x:Key="AppFieldBackground">#FFFFFF</Color>
+            <Color x:Key="AppBorderGray">#C9D3E0</Color>
+            <Color x:Key="AppBodyText">#242424</Color>
+            <Color x:Key="AppMutedText">#5B6672</Color>
+
+            <!-- big heading shown at the top of every page -->
+            <Style x:Key="PageTitleLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource AppDarkBlue}" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0,4,0,8" />
+            </Style>
+
+            <!-- small bold caption that sits above a field or a section -->
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource AppDarkBlue}" />
+                <Setter Property="Margin" Value="0,6,0,2" />
+            </Style>
+
+            <!-- normal reading text used for room and request details -->
+            <Style x:Key="ValueLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource AppBodyText}" />
+            </Style>
+
+            <!-- lighter text used for the second line of a list row -->
+            <Style x:Key="MutedLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource AppMutedText}" />
+            </Style>
+
+            <Style x:Key="FieldEntry" TargetType="Entry">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource AppBodyText}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource AppMutedText}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource AppFieldBackground}" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
+
+            <Style x:Key="FieldEditor" TargetType="Editor">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource AppBodyText}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource AppMutedText}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource AppFieldBackground}" />
+                <Setter Property="HeightRequest" Value="90" />
+                <Setter Property="AutoSize" Value="TextChanges" />
+            </Style>
+
+            <Style x:Key="FieldDatePicker" TargetType="DatePicker">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource AppBodyText}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource AppFieldBackground}" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
+
+            <Style x:Key="FieldTimePicker" TargetType="TimePicker">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource AppBodyText}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource AppFieldBackground}" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
+
+            <!-- filled dark blue button used for the main action on a page -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AppDarkBlue}" />
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="Padding" Value="14,0" />
+            </Style>
+
+            <!-- outlined button used for the second choice on a page -->
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AppCardBackground}" />
+                <Setter Property="TextColor" Value="{StaticResource AppDarkBlue}" />
+                <Setter Property="BorderColor" Value="{StaticResource AppDarkBlue}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="Padding" Value="14,0" />
+            </Style>
+
+            <!-- white rounded box used for one row inside a collectionview -->
+            <Style x:Key="ItemCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource AppCardBackground}" />
+                <Setter Property="Stroke" Value="{StaticResource AppBorderGray}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+            </Style>
+
+            <!-- empty framed area that the room photograph is placed into later -->
+            <Style x:Key="PhotoFrame" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                <Setter Property="Stroke" Value="{StaticResource AppBorderGray}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="HeightRequest" Value="170" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
